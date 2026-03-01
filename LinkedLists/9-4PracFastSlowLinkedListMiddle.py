@@ -1,0 +1,38 @@
+
+class ListNode:
+    def __init__(self,val=0,next=None):
+        self.val = val
+        self.next = next
+
+class Solution:
+    def middleNode(self, head: ListNode) -> ListNode:
+        if not head:
+            return None
+        
+        slow = head
+        fast = head
+        
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            
+        return slow
+      
+    
+# 2. Setup the Test Data
+if __name__ == "__main__":
+    # Create nodes: 1 -> 2 -> 3 -> 4 -> 5
+    node5 = ListNode(5)
+    node4 = ListNode(4, node5)
+    node3 = ListNode(3, node4)
+    node2 = ListNode(2, node3)
+    node1 = ListNode(1, node2) # This is the 'head'
+
+    # 3. Create the Solution Object (Instantiate)
+    sol = Solution() 
+
+    # 4. Call the method
+    middle_node = sol.middleNode(node1)
+
+    # 5. Verify the result
+    print(f"Middle node value: {middle_node.val}") # Should be 3
